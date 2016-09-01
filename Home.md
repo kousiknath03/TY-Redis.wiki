@@ -51,6 +51,9 @@ GOTCHA! - For Appendonly mode - Lot of Disk I/O when written always for huge tra
 1. Max size of Key / value is 512 MB.  
 2. Any binary object like png, jpeg images can be used as keys. Serialized / Encoded objects can be used as keys.  
 3. Key / values are stored as byte arrays for faster retrieval of data & faster network sharing.  
-4. Redis represents of data structures are different from our data structures, so they can consume more memory / cpu but can provide high speed.
+4. Redis represents of data structures are different from our data structures, so they can consume more memory / cpu but can provide high speed.  
+
+# Data Structures
+
 
 
