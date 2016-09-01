@@ -1,5 +1,5 @@
 # Introduction (A bit theory)  
-   Redis is a data structure server, simply not just a key value store. It provides several data structures like - String, List, Set, Sorted Set & the most important one - hash. Redis almost stores every thing in memory. It provides capabilities like - db replication (master slave architecture), transnational capabilities (pipe-lining), data synchronization to disk (snapshot & AOF), support for atomic operation, almost all operations in O(1) virtually.  
+   Redis is a data structure server, simply not just a key value store. It provides several data structures like - String, List, Set, Sorted Set & the most important one - hash. Redis almost stores every thing in memory. It provides capabilities like - db replication (master slave architecture), transnational capabilities (pipe-lining), persistance to disk (snapshot & AOF), support for atomic operation, almost all operations in O(1) virtually.  
 
 # Installing Redis
 How to install redis in Ubuntu?  
@@ -11,9 +11,40 @@ How to install redis in Ubuntu?
 6. sudo make install  
 7. cd utils  
 8. sudo ./install_server.sh (This will enable redis as a background demon).  
-9. Use **sudo service redis_6379 start, sudo service redis_6379** stop to stop the redis service. 6379 is the default port for redis.  
+9. Use **sudo service redis_6379 start, sudo service redis_6379** stop to stop the redis service. 6379 is the default port for redis. OR: issue: **/usr/local/bin/redis-server /path/to/redis.conf** to start redis at a particular port.  
 10. To set Redis to automatically start at boot, run: **sudo update-rc.d redis_6379 defaults**  
 11. Issue the following command to enter into redis cli:  
 **redis-cli -h 127.0.0.1 -p 6379**    **[Format: redis-cli -h host_address -p port_number**] 
 
-_Redis cli is the command line utility through you can input readable text data and play with redis data structures._ 
+_Redis cli is the command line utility through you can input readable text data and play with redis data structures._  
+
+# Important Directories & Locations  
+1. Redis dump location: _/var/lib/redis/6379(port)/dump.rdb (when SAVE / BGSAVE enabled)_  
+2. Configuration Location: _/etc/redis/redis_6379.conf_  
+3. Redis server binary location: _/usr/local/bin/redis-server_  
+4. Redis cli binary location: _/usr/local/bin/redis-cli_  
+5. PID Location: _/var/run/redis_6379.pid_  
+6. Log Location: _/var/log/redis_6379.log_  
+
+# Understanding Redis Configuration File (Administration)  
+1. _bind 127.0.0.1 ::1_ - bind is very important. It secures redis by exposing redis to a specific network interface. bind 127.0.0.1 means that redis will only respond when requesting client share the interface 127.0.0.1 (client running on the same machine). If no bind is explicitly specified in conf, redis will only listen to IPv4 and IPv6 loopback addresses 127.0.0.1 and ::1, and from Unix domain sockets. In public domain, to listen to multiple specific interface, redis can be configured as below:  
+_bind 192.168.1.100 10.0.0.1_  
+2. port 6379 - Specifies the port, if port = 0, redis will not listen to any TCP port.  
+3. save 900 1 - save to disk after 900 sec (15 min) if at least 1 key changed, similarly save 300 10, save 60 10000 are default options. They can be set according to the application need. When save happens, it blocks redis temporarily to accept client connection.  
+4. BGSAVE - creates a parallel process to save data in the background when the criterias match.  
+5. requirepass foobared - needed for security.  
+6. maxclients 10000 - after 10000 clients, redis will throw this error: 'max number of clients reached'  
+7. maxmemory [bytes] 
+8. **MAXMEMORY POLICY** -  
+_volatile-lru_ -> remove the key with an expire set using an LRU algorithm.  
+_allkeys-lru_ -> remove any key according to the LRU algorithm.  
+_volatile-random_ -> remove a random key with an expire set.  
+_allkeys-random_ -> remove a random key, any key.  
+_volatile-ttl_ -> remove the key with the nearest expire time (minor TTL).  
+_noeviction_ -> don't expire at all, just return an error on write operations.  
+With any of the above policies, Redis will return an error on write operations, when there are no suitable keys for eviction.  
+9. maxmemory-samples amount [default 5] ... - redis will pick the specified amount of keys and remove the least recently used among them.   
+10. 2 kind of disk persistance - SAVE/BGSAVE or Append only. Append only can be configured with these 3 options: "no", "everysec", "always".no: don't fsync, just let the OS flush the data when it wants. Faster. always: fsync after every write to the append only log. Slow, Safest. everysec: fsync only one time every second. Compromise.
+GOTCHA! - For Appendonly mode - Lot of Disk I/O when written always for huge transactions, can get redis stalled too. But less chance of loosing huge data. For SAVE/BGSAVE mode, a lot of data can be lost from the last saving time.  
+
+
