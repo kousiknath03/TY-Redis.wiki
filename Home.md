@@ -47,4 +47,10 @@ With any of the above policies, Redis will return an error on write operations, 
 10. 2 kind of disk persistance - SAVE/BGSAVE or Append only. Append only can be configured with these 3 options: "no", "everysec", "always".no: don't fsync, just let the OS flush the data when it wants. Faster. always: fsync after every write to the append only log. Slow, Safest. everysec: fsync only one time every second. Compromise.
 GOTCHA! - For Appendonly mode - Lot of Disk I/O when written always for huge transactions, can get redis stalled too. But less chance of loosing huge data. For SAVE/BGSAVE mode, a lot of data can be lost from the last saving time.  
 
+# Important Characteristics  
+1. Max size of Key / value is 512 MB.  
+2. Any binary object like png, jpeg images can be used as keys. Serialized / Encoded objects can be used as keys.  
+3. Key / values are stored as byte arrays for faster retrieval of data & faster network sharing.  
+4. Redis represents of data structures are different from our data structures, so they can consume more memory / cpu but can provide high speed.
+
 
