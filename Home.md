@@ -46,14 +46,33 @@ With any of the above policies, Redis will return an error on write operations, 
 9. maxmemory-samples amount [default 5] ... - redis will pick the specified amount of keys and remove the least recently used among them.   
 10. 2 kind of disk persistance - SAVE/BGSAVE or Append only. Append only can be configured with these 3 options: "no", "everysec", "always".no: don't fsync, just let the OS flush the data when it wants. Faster. always: fsync after every write to the append only log. Slow, Safest. everysec: fsync only one time every second. Compromise.
 GOTCHA! - For Appendonly mode - Lot of Disk I/O when written always for huge transactions, can get redis stalled too. But less chance of loosing huge data. For SAVE/BGSAVE mode, a lot of data can be lost from the last saving time.  
+11. In redis database is identified by its id. Default database id is 0. For switching to a different database say to switch to database 1, type select 1 in the cli. 
 
 # Important Characteristics  
 1. Max size of Key / value is 512 MB.  
 2. Any binary object like png, jpeg images can be used as keys. Serialized / Encoded objects can be used as keys.  
 3. Key / values are stored as byte arrays for faster retrieval of data & faster network sharing.  
 4. Redis represents of data structures are different from our data structures, so they can consume more memory / cpu but can provide high speed.  
+5. For redis, keys are everything and values are nothing. Redis doesn't care about values. So basically values can be anything. Redis doesn’t allow you to query an object’s values. So the flexibility of querying in relational database world is going to be missed in redis. 
+6. Redis doesn't provide auto compression of data as it saves everything in byte array.  
+7. How fast redis is depends on what kind of keys being used? Mostly we will be using small strings as keys. So we can expect a fast redis environment.  
+8. In relational db, we try to minimize the number of queries, db calls. But as redis is non relational db, we might have to make a redundant system and communicate with redis multiple times. But that should be pretty insignificant as redis is very fast. 
 
-# Data Structures
+# Data Structures  
+**Introductory Tutorial**: [Data Types Intro](http://redis.io/topics/data-types-intro)  
+
+All data structures have their own commands. Depending on the command used, redis decides which data structure to use.  
+**Full command list:** [Command List](http://redis.io/commands)  
+**Strings**:  
+ _set / get_ commands. Ex: set rsid_fares:1573880 {"SeaterNAC":500, ""SleeperNAC": 600, ...}. get rsid_fares:1573880 should return the json value.  
+Related operations: INCR, DECR, INCRBY, DECRBY, APPEND, MSET etc.  
+MSET - M stands for Multiple. So using MSET, we can set multiple keys together. Ex: _mset a 10 b 20 c 30_. This operation is atomic i.e; all the values are set at once. 
+
+**Encoding used for strings:**  "embstr", "int". Depending on the type of the value used, redis determines the encoding. When the key is reassigned, the encoding changes.  
+
+**Querying Encoding:** _object encoding key_name_ ([OBJECT command reference](http://redis.io/commands/OBJECT))
+
+
 
 
 
