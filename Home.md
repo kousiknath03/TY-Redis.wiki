@@ -88,6 +88,8 @@ Ex: _hmset rsid:12345 fare 1000.00 availability 20 city_pair_id 657 bus_type 'Vo
 
 What are the technical architecture of these 3 encodings? How are they represented in memory & can save space?  
 
+[Linked List vs Zip List](https://matt.sh/redis-quicklist)  
+
 
 
 
