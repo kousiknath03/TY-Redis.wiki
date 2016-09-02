@@ -101,12 +101,17 @@ Ordered representation of elements.
 **Use Case:** Can be used to store logs, user actions, can be used as queue.  
 
 # Sets  
-Un-ordered representation of unique objects.
+Un-ordered representation of unique objects.  
 **Encoding:**   
 **Use Case:** Storing unique rsids per journey date.  
 **Some Commands:** SADD, SINTER, SISMEMBER, SUNION, SREM, SINTERSTORE.  
 
-
+# Sorted Sets  
+Set with a score facility. The score provides sorting and ranking capabilities.  
+**Encoding:**  
+**Use Case:** Hot / trending routes. Most booked routes, companies, providers, journey dates.  
+**Some Commands:** ZADD [KEY] SCORE ELEMENT ..., ZCOUNT [KEY], ZRANK / ZREVRANK [KEY] ELEMENT  
+**Default Sorting:** low to high. ZREVRANK sorts high to low.
 
 **USING THE ZIPLIST ENCODING**
 In order to ensure that these structures are only used when necessary to reduce memory, Redis includes six configuration options, shown in the following listing, for determining when the ziplist representation will be used for LISTs, HASHes, and ZSETs.  
