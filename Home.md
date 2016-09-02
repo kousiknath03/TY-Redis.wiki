@@ -53,7 +53,7 @@ GOTCHA! - For Appendonly mode - Lot of Disk I/O when written always for huge tra
 2. Any binary object like png, jpeg images can be used as keys. Serialized / Encoded objects can be used as keys.  
 3. Key / values are stored as byte arrays for faster retrieval of data & faster network sharing.  
 4. Redis represents of data structures are different from our data structures, so they can consume more memory / cpu but can provide high speed.  
-5. For redis, keys are everything and values are nothing. Redis doesn't care about values. So basically values can be anything. Redis doesn’t allow you to query an object’s values. So the flexibility of querying in relational database world is going to be missed in redis. 
+5. For redis, keys are everything and values are nothing. Redis doesn't care about values (in most cases). So basically values can be anything. Redis doesn’t allow you to query an object’s values. So the flexibility of querying in relational database world is going to be missed in redis. 
 6. Redis doesn't provide auto compression of data as it saves everything in byte array.  
 7. How fast redis is depends on what kind of keys being used? Mostly we will be using small strings as keys. So we can expect a fast redis environment.  
 8. In relational db, we try to minimize the number of queries, db calls. But as redis is non relational db, we might have to make a redundant system and communicate with redis multiple times. But that should be pretty insignificant as redis is very fast. 
@@ -65,13 +65,20 @@ All data structures have their own commands. Depending on the command used, redi
 **Full command list:** [Command List](http://redis.io/commands)  
 ### Strings  
  _set / get_ commands. Ex: set rsid_fares:1573880 '{"SeaterNAC":500, "SleeperNAC": 600, ...}'. get rsid_fares:1573880 should return the json value.  
-Related operations: INCR, DECR, INCRBY, DECRBY, APPEND, MSET etc.  
+Related operations: INCR, DECR, INCRBY, DECRBY, APPEND, GETRANGE, MSET etc.  
 MSET - M stands for Multiple. So using MSET, we can set multiple keys together. Ex: _mset a 10 b 20 c 30_. This operation is atomic i.e; all the values are set at once.  
-MSETNX - if you don't want to overwrite existing values.
+MSETNX - if you don't want to overwrite existing values.  
+STRLEN [key] - Provides the length of the value (not the size of the internal representation).  
+
+What will happen if we map a string key to an encoded image file & do a GETRANGE operation. Will it make sense?
 
 **Encoding used for strings:**  "embstr", "int". Depending on the type of the value used, redis determines the encoding. When the key is reassigned, the encoding changes.  
 
-**Querying Encoding:** _object encoding key_name_ ([OBJECT command reference](http://redis.io/commands/OBJECT))
+**Querying Encoding:** _object encoding key_name_ ([OBJECT command reference](http://redis.io/commands/OBJECT))  
+
+ Advanced Operations: SETBIT and GETBIT commands. Example: [Spool](http://blog.getspool.com/2011/11/29/fast-easy-realtime-metrics-using-redis-bitmaps/)
+
+
 
 
 
