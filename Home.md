@@ -84,6 +84,9 @@ Example: _hset rsid:123456 availability -20_. hset is used to create a hash with
 But it is actually more practical to use hmset/hmget. These commands help to set & get multiple fields in a hash.  
 Ex: _hmset rsid:12345 fare 1000.00 availability 20 city_pair_id 657 bus_type 'Volvo AC'_. So we can completely represent a route object using hash itself with hmset/hmget or hget command.  
 **Format:** _hmset [key] field value [field1 value field2 value.......] , hmget [key] field [field1 field2 ...]_  
+
+Other hash commands: HDEL [KEY] [FIELD], HKEYS [KEY], HGETALL [KEY]  
+
 **Encoding used for Hash:** ziplist, quicklist, linkedlist  
 
 What are the technical architecture of these 3 encodings? How are they represented in memory & can save space?  
