@@ -66,7 +66,8 @@ All data structures have their own commands. Depending on the command used, redi
 **Strings**:  
  _set / get_ commands. Ex: set rsid_fares:1573880 {"SeaterNAC":500, ""SleeperNAC": 600, ...}. get rsid_fares:1573880 should return the json value.  
 Related operations: INCR, DECR, INCRBY, DECRBY, APPEND, MSET etc.  
-MSET - M stands for Multiple. So using MSET, we can set multiple keys together. Ex: _mset a 10 b 20 c 30_. This operation is atomic i.e; all the values are set at once. 
+MSET - M stands for Multiple. So using MSET, we can set multiple keys together. Ex: _mset a 10 b 20 c 30_. This operation is atomic i.e; all the values are set at once.  
+MSETNX - if you don't want to overwrite existing values.
 
 **Encoding used for strings:**  "embstr", "int". Depending on the type of the value used, redis determines the encoding. When the key is reassigned, the encoding changes.  
 
