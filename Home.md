@@ -85,13 +85,28 @@ But it is actually more practical to use hmset/hmget. These commands help to set
 Ex: _hmset rsid:12345 fare 1000.00 availability 20 city_pair_id 657 bus_type 'Volvo AC'_. So we can completely represent a route object using hash itself with hmset/hmget or hget command.  
 **Format:** _hmset [key] field value [field1 value field2 value.......] , hmget [key] field [field1 field2 ...]_  
 
-Other hash commands: HDEL [KEY] [FIELD], HKEYS [KEY], HGETALL [KEY]  
+**Other hash commands:** HDEL [KEY] [FIELD], HKEYS [KEY], HGETALL [KEY]  
+**Advantage**: The benefit would be the ability to pull and update/delete specific pieces of data, without having to get or write the entire value. 
 
 **Encoding used for Hash:** ziplist, quicklist, linkedlist  
 
 What are the technical architecture of these 3 encodings? How are they represented in memory & can save space?  
 
 [Interesting comparison between Linked List & Zip List](https://matt.sh/redis-quicklist)  
+
+# Lists  
+Ordered representation of elements.  
+**Encoding:** ziplist, linkedlist.  
+**Some Commands:** LPUSH [KEY] [ELEMENT], RPUSH [KEY] [ELEMENT], LRANGE [KEY] START END, LTRIM, RTRIM  
+**Use Case:** Can be used to store logs, user actions, can be used as queue.  
+
+# Sets  
+Un-ordered representation of unique objects.
+**Encoding:**   
+**Use Case:** Storing unique rsids per journey date.  
+**Some Commands:** SADD, SINTER, SISMEMBER, SUNION, SREM, SINTERSTORE.  
+
+
 
 **USING THE ZIPLIST ENCODING**
 In order to ensure that these structures are only used when necessary to reduce memory, Redis includes six configuration options, shown in the following listing, for determining when the ziplist representation will be used for LISTs, HASHes, and ZSETs.  
