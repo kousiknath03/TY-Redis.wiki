@@ -76,7 +76,13 @@ What will happen if we map a string key to an encoded image file & do a GETRANGE
 
 **Querying Encoding:** _object encoding key_name_ ([OBJECT command reference](http://redis.io/commands/OBJECT))  
 
- Advanced Operations: SETBIT and GETBIT commands. Example: [Spool](http://blog.getspool.com/2011/11/29/fast-easy-realtime-metrics-using-redis-bitmaps/)
+ Advanced Operations: SETBIT and GETBIT commands. Example: [Spool](http://blog.getspool.com/2011/11/29/fast-easy-realtime-metrics-using-redis-bitmaps/)  
+
+### Hash  
+Hash provides flexibility to represent an object in redis. Rather than storing serialized form of data say JSON data against a key, we can create hash for a key and store values in different fields accordingly.  
+Example: _hset rsid:123456 availability -20_. hset is used to create a hash with only one field. hget is used to retrieve the fields' data. Ex: _hget rsid:123456 availability_.  
+But it is actually more practical to use hmset/hmget. These commands help to set & get multiple fields in a hash.  
+Ex: _hmset rsid:12345 fare 1000.00 availability 20 city_pair_id 657 bus_type 'Volvo AC'_. So we can completely represent a route object using hash itself with hmget/hmset command.
 
 
 
