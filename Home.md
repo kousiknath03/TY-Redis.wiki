@@ -90,6 +90,18 @@ What are the technical architecture of these 3 encodings? How are they represent
 
 [Interesting comparison between Linked List & Zip List](https://matt.sh/redis-quicklist)  
 
+**USING THE ZIPLIST ENCODING**
+In order to ensure that these structures are only used when necessary to reduce memory, Redis includes six configuration options, shown in the following listing, for determining when the ziplist representation will be used for LISTs, HASHes, and ZSETs.  
+Configuration options for the ziplist representation of different structures
+* list-max-ziplist-entries 512
+* list-max-ziplist-value 64
+* hash-max-ziplist-entries 512
+* hash-max-ziplist-value 64
+* zset-max-ziplist-entries 128
+* zset-max-ziplist-value 64  
+
+The basic configuration options for LISTs, HASHes, and ZSETs are all similar, composed of -max-ziplist-entries settings and -max-ziplist-value settings. Their semantics are essentially identical in all three cases. The entries settings tell us the maximum number of items that are allowed in the LIST, HASH, or ZSET for them to be encoded as a ziplist. The value settings tell us how large in bytes each individual entry can be. If either of these limits are exceeded, Redis will convert the LIST, HASH, or ZSET into the nonziplist structure (thus increasing memory). 
+
 
 
 
